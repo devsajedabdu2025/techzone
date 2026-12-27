@@ -1,0 +1,273 @@
+/* خط Cairo محفوظ داخل المشروع */
+@font-face {
+    font-family: "Cairo";
+    src: url("../fonts/cairo-arabic.woff2") format("woff2");
+    font-weight: 200 1000;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+    font-family: "Cairo";
+    src: url("../fonts/cairo-latin.woff2") format("woff2");
+    font-weight: 200 1000;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+/* ألوان الموقع: غيّرها من هنا فتتغير في كل الصفحات */
+:root {
+    --navy: #0f1f3d;
+    --blue: #1d5fd1;
+    --blue-dark: #174fb0;
+    --light: #f4f7fb;
+    --border: #dfe6f0;
+    --shadow: 0 4px 16px rgba(15, 31, 61, 0.08);
+    --radius: 14px;
+}
+
+body {
+    background: var(--light);
+    color: #1c2738;
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.8;
+}
+
+h1, h2, .h4, .h5 {
+    color: var(--navy);
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+.lead {
+    font-weight: 400;
+}
+
+/* ---------- الأزرار ---------- */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue-dark);
+    --bs-btn-hover-border-color: var(--blue-dark);
+    --bs-btn-active-bg: var(--blue-dark);
+    --bs-btn-active-border-color: var(--blue-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue);
+    --bs-btn-hover-border-color: var(--blue);
+    --bs-btn-active-bg: var(--blue-dark);
+    --bs-btn-active-border-color: var(--blue-dark);
+}
+
+/* ---------- شريط التنقل ---------- */
+.site-navbar {
+    background: var(--navy);
+    padding-block: 12px;
+}
+
+.site-navbar .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.site-navbar .navbar-brand span {
+    color: #6ea8ff;
+}
+
+.site-navbar .nav-link {
+    border-radius: 8px;
+    color: #d5deed;
+    font-weight: 600;
+    padding: 6px 14px !important;
+}
+
+.site-navbar .nav-link:hover {
+    color: #fff;
+}
+
+.site-navbar .nav-link.active {
+    background: var(--blue);
+    color: #fff;
+}
+
+/* ---------- الصفحة الرئيسية ---------- */
+.hero {
+    background: var(--navy);
+    color: #d5deed;
+    padding-block: 56px;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.4;
+}
+
+.hero-image,
+.page-image {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    display: block;
+    object-fit: cover;
+    width: 100%;
+}
+
+.category-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--navy);
+    display: block;
+    font-weight: 700;
+    height: 100%;
+    overflow: hidden;
+    text-align: center;
+    text-decoration: none;
+}
+
+.category-card:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.category-card img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+}
+
+.category-card span {
+    display: block;
+    padding: 12px 8px;
+}
+
+/* ---------- بطاقات المنتجات ---------- */
+.product-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* أول منتج وآخر منتج */
+.product-card-marked {
+    border: 2px solid var(--blue);
+}
+
+.product-image {
+    position: relative;
+}
+
+.product-image img {
+    aspect-ratio: 4 / 3;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+}
+
+.product-number {
+    align-items: center;
+    background: var(--navy);
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    font-weight: 700;
+    height: 36px;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    justify-content: center;
+    position: absolute;
+    width: 36px;
+}
+
+.product-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.product-badges {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    min-height: 24px;
+}
+
+.product-price {
+    color: var(--blue);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+p.product-price {
+    margin-bottom: 8px;
+    text-align: right;
+}
+
+/* ---------- باقي الصفحات ---------- */
+.details-card,
+.info-card,
+.offer-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+}
+
+.info-card {
+    height: 100%;
+}
+
+.details-card th {
+    white-space: nowrap;
+}
+
+.offer-box {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+}
+
+.offer-box > div {
+    flex: 1 1 280px;
+}
+
+.products-count {
+    color: var(--blue);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.error-code {
+    color: var(--blue);
+    font-size: clamp(5rem, 20vw, 9rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+/* ---------- التذييل ---------- */
+.site-footer {
+    background: var(--navy);
+    color: #d5deed;
+    padding-block: 20px;
+    text-align: center;
+}
